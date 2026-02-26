@@ -1,25 +1,44 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import DurationExercise from "./components/DurationExercise";
+import RepetitionExercise from "./components/RepetitionExercise";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const [selectedExercise, setSelectedExercise] = useState(null);
+
+  const exercises = [
+    { name: "Push Ups", type: "repetition" },
+    { name: "Running", type: "duration" },
+    { name: "Plank", type: "duration" }
+  ];
+
+  const renderExercise = () => {
+    if (!selectedExercise) {
+      return (
+        <div>
+          <h1>Exercise Menu</h1>
+          {exercises.map((exercise, index) => (
+            <button
+              key={index}
+              onClick={() => setSelectedExercise(exercise)}
+              style={{ display: "block", margin: "10px" }}
+            >
+              {exercise.name}
+            </button>
+          ))}
+        </div>
+      );
+    }
+
+    if (selectedExercise.type === "repetition") {
+      return <RepetitionExercise name={selectedExercise.name} />;
+    }
+
+    if (selectedExercise.type === "duration") {
+      return <DurationExercise name={selectedExercise.name} />;
+    }
+  };
+
+  return <div>{renderExercise()}</div>;
 }
 
 export default App;
