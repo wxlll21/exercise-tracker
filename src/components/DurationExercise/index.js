@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-function DurationExercise({ name }) {
+function DurationExercise({ name, goBack }) {
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(false);
 
@@ -18,19 +18,7 @@ function DurationExercise({ name }) {
     return () => clearInterval(interval);
   }, [running]);
 
-  const start = () => {
-    setRunning(true);
-  };
-
-  const stop = () => {
-    setRunning(false);
-  };
-
-  const reset = () => {
-    setRunning(false);
-    setSeconds(0);
-  };
-
+  
   const formatTime = () => {
     const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
     const secs = String(seconds % 60).padStart(2, "0");
@@ -39,11 +27,19 @@ function DurationExercise({ name }) {
 
   return (
     <div>
+      <button onClick={goBack}>⬅ Back</button>
+
       <h1>{name}</h1>
       <h2>{formatTime()}</h2>
-      <button onClick={start}>Start</button>
-      <button onClick={stop}>Stop</button>
-      <button onClick={reset}>Reset</button>
+
+      <button onClick={() => setRunning(true)}>Start</button>
+      <button onClick={() => setRunning(false)}>Stop</button>
+      <button onClick={() => {
+        setRunning(false);
+        setSeconds(0);
+      }}>
+        Reset
+      </button>
     </div>
   );
 }

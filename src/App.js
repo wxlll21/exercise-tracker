@@ -11,7 +11,11 @@ function App() {
     { name: "Plank", type: "duration" }
   ];
 
-  const renderExercise = () => {
+  const goBack = () => {
+    setSelectedExercise(null);
+  };
+
+  const renderScreen = () => {
     if (!selectedExercise) {
       return (
         <div>
@@ -30,15 +34,25 @@ function App() {
     }
 
     if (selectedExercise.type === "repetition") {
-      return <RepetitionExercise name={selectedExercise.name} />;
+      return (
+        <RepetitionExercise
+          name={selectedExercise.name}
+          goBack={goBack}
+        />
+      );
     }
 
     if (selectedExercise.type === "duration") {
-      return <DurationExercise name={selectedExercise.name} />;
+      return (
+        <DurationExercise
+          name={selectedExercise.name}
+          goBack={goBack}
+        />
+      );
     }
   };
 
-  return <div>{renderExercise()}</div>;
+  return <div>{renderScreen()}</div>;
 }
 
 export default App;
